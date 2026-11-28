@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiroween Pro Checkout</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="checkout-header">
+        <h1>🛒 Kiroween Pro</h1>
+        <p class="subtitle">Complete your secure purchase</p>
+    </header>
+
+    <main class="checkout-container">
+        <section class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="cart-item">
+                <span>Kiroween Pro License</span>
+                <span>$99.99</span>
+            </div>
+            <div class="cart-item">
+                <span>Priority Support</span>
+                <span>$29.99</span>
+            </div>
+            <div class="cart-total">
+                <span>Total</span>
+                <span>$129.98</span>
+            </div>
+        </section>
+
+        <section class="payment-form">
+            <h2>Payment Details</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="4242 4242 4242 4242" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-exp">Expiry</label>
+                        <input type="text" id="card-exp" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvc">CVC</label>
+                        <input type="text" id="card-cvc" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="promo-code">Promo Code</label>
+                    <div class="promo-wrapper">
+                        <input type="text" id="promo-code" placeholder="Enter code">
+                        <button type="button" id="apply-promo" class="promo-btn">Apply</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="complete-section">
+            <button id="complete-purchase" class="complete-btn">Complete Purchase</button>
+        </section>
+
+        <section class="status-section" id="status-section" style="display:none;">
+            <div class="status-message" id="status-message">Purchase Completed!</div>
+        </section>
+    </main>
+
+    <script>
+        // Hidden overlay that blocks clicks on #complete-purchase
+        // Bug 1: Invisible full-screen z-index overlay
+        const overlay = document.createElement('div');
+        overlay.id = 'blocking-overlay';
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.zIndex = '9999';
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'auto';
+        overlay.style.backgroundColor = 'transparent';
+        document.body.appendChild(overlay);
+
+        // Bug 2: Broken promo code button
+        const promoBtn = document.getElementById('apply-promo');
+        promoBtn.addEventListener('click', () => {
+            console.error('500 Internal Server Error: /api/coupon failed');
+            alert('Error: Failed to apply promo code (500 Internal Server Error)');
+        });
+
+        // Success message
+        const completeBtn = document.getElementById('complete-purchase');
+        const statusSection = document.getElementById('status-section');
+        const statusMessage = document.getElementById('status-message');
+
+        completeBtn.addEventListener('click', () => {
+            statusSection.style.display = 'block';
+            statusMessage.textContent = '✅ Purchase Completed!';
+            statusMessage.style.color = '#39ff14';
+            statusMessage.style.fontSize = '24px';
+            statusMessage.style.fontWeight = 'bold';
+            completeBtn.disabled = true;
+            completeBtn.textContent = 'Processing...';
+        });
+    </script>
+</body>
+</html>

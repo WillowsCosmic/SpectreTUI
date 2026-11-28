@@ -1,0 +1,61 @@
+[project]
+name = "kiroween-voice-browser"
+version = "0.1.0"
+description = "A voice-enabled browser with Textual TUI, Playwright automation, and LiveKit voice agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=1.0.0",
+    "playwright>=1.40.0",
+    "livekit-agents>=0.7.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-playwright>=0.4.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "black>=24.0.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "pytest-playwright>=0.4.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "black>=24.0.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+select = ["E", "F", "B", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unreachable = true
+strict = true
+disable_error_code = ["attr-defined"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: end-to-end tests requiring Playwright",
+    "voice: tests for voice processing components",
+    "browser: tests for browser worker components",
+    "concurrency: tests for concurrent access and queue handling",
+]
+
+[tool.pytest_asyncio]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"

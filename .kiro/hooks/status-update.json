@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Status Update",
+      "trigger": "SessionStart",
+      "description": "Update session status",
+      "action": {
+        "type": "command",
+        "command": "true"
+      }
+    }
+  ]
+}
